@@ -1,8 +1,8 @@
 # 14장 실습: 지역 실험 설계·시장 단위 합성통제·의사결정 경제학
 
-이 실습은 `docs/ch15.md` 15.7절의 분석을 코드로 확인합니다. 결과 로그는 `lecture_practice/chapter14/results/`에 있습니다.
+이 실습은 교재 `lecture/ch14.md` 7절의 분석을 코드로 확인합니다. 결과 로그는 `lecture_practice/chapter14/results/`에 있습니다.
 
-**이 장의 데이터는 합성입니다.** 이유가 둘입니다. 첫째, 이 장의 질문은 "출점 효과가 얼마인가"가 아니라 "어떤 설계와 어떤 추정량이 참값에 닿는가"이므로 참 효과를 알아야 채점할 수 있습니다. 둘째, 국내 기업의 시장 단위 무작위 실험 공개 사례와 국내 상권 자기잠식 학술 실증을 찾지 못해 실데이터로도 판정 기준이 없습니다(리서치 기록: `content/research/ch15-business-causal-inference.md`).
+**이 장의 데이터는 합성입니다.** 이유가 둘입니다. 첫째, 이 장의 질문은 "출점 효과가 얼마인가"가 아니라 "어떤 설계와 어떤 추정량이 참값에 닿는가"이므로 참 효과를 알아야 채점할 수 있습니다. 둘째, 국내 기업의 시장 단위 무작위 실험 공개 사례와 국내 상권 자기잠식 학술 실증을 찾지 못해 실데이터로도 판정 기준이 없습니다.
 
 ## 요구사항
 
@@ -21,20 +21,21 @@
 
 ## 실행 방법
 
-```bash
-.venv\Scripts\python.exe practice\chapter14\code\14-0-simdata-prep.py
-.venv\Scripts\python.exe practice\chapter14\code\14-1-geo-experiment-power.py
-.venv\Scripts\python.exe practice\chapter14\code\14-2-market-synthetic-control.py
-.venv\Scripts\python.exe practice\chapter14\code\14-3-decision-economics.py
-```
-
-하네스로 한꺼번에 실행하고 증거를 남기려면:
+저장소 루트에서 실행합니다.
 
 ```bash
-.venv\Scripts\python.exe scripts\run_and_capture.py 15
+python lecture_practice/chapter14/code/14-0-simdata-prep.py
+python lecture_practice/chapter14/code/14-2-market-synthetic-control.py
 ```
 
-전체 실행 시간은 약 10초입니다(1,000회 배정 반복 포함). `14-3`은 `results/14-2-estimate.json`을 읽으므로 `14-2`를 먼저 실행해야 합니다.
+선택 실습까지 하려면 위 두 개 다음에 이어서 실행합니다.
+
+```bash
+python lecture_practice/chapter14/code/14-1-geo-experiment-power.py
+python lecture_practice/chapter14/code/14-3-decision-economics.py
+```
+
+네 개를 모두 실행해도 약 10초입니다(1,000회 배정 반복 포함). `14-3`은 `results/14-2-estimate.json`을 읽으므로 `14-2`를 먼저 실행해야 합니다.
 
 ## 심은 메커니즘과 대조군
 
