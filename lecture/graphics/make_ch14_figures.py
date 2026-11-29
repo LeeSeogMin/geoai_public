@@ -248,6 +248,24 @@ g_don = (treated[T0:] - p_don[T0:]).mean() / p_don[T0:].mean() * 100
 nb_w = w_full[neighbors].sum()
 print(f"[14.5] 전체 풀: 인접 가중 합 {nb_w:.2f}, 사전 오차 {r_full:.2f}, 사후 격차 {g_full:.1f}% / "
       f"인접 제외: 사전 오차 {r_don:.2f}, 사후 격차 {g_don:.1f}%")
+
+
+def rmspe_ratio(y, X):
+    """y를 X의 볼록결합으로 맞추고 사후/사전 RMSPE 비율을 돌려준다(가짜 처치 비교용)."""
+    k = X.shape[0]
+    res = minimize(lambda w: ((y[:T0] - X[:, :T0].T @ w) ** 2).sum(), np.full(k, 1 / k),
+                   bounds=[(0, 1)] * k, constraints=[{"type": "eq", "fun": lambda w: w.sum() - 1}],
+                   method="SLSQP", options=dict(maxiter=500, ftol=1e-12))
+    gap = y - res.x @ X
+    return np.sqrt((gap[T0:] ** 2).mean()) / np.sqrt((gap[:T0] ** 2).mean())
+
+
+# 가짜 처치 비교: 기증 상권 하나씩을 출점한 척 놓고 나머지 기증 상권으로 맞춘다
+ratio_tr = rmspe_ratio(treated, donors)
+ratio_pl = np.array([rmspe_ratio(donors[j], np.delete(donors, j, axis=0)) for j in range(J)])
+rank = 1 + (ratio_pl > ratio_tr).sum()
+print(f"[14.5] 가짜 처치 비교: 동림 비율 {ratio_tr:.1f}, 가짜 최대 {ratio_pl.max():.1f}, "
+      f"순위 {rank}/{J + 1}, 유사 p값 {rank / (J + 1):.3f}")
 fig, axes = plt.subplots(1, 2, figsize=(10, 2.6), gridspec_kw=dict(width_ratios=[1.5, 1]))
 ax = axes[0]
 for j in range(J):
