@@ -63,3 +63,7 @@ lecture_practice/**/cache/
 # 주의: submissions/ 는 학생 제출물 경로다(scripts/submit.py 참조).
 # 커밋 대상이므로 여기서 제외하지 않는다.
 .gstack/
+# 기말 과제: 학번별 생성 자료·그림과 교수용 정답은 올리지 않는다.
+final/data/
+final/figures/
+final/_instructor/
