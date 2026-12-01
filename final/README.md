@@ -6,8 +6,8 @@
 
 1. 최신 자료를 받는다.
 2. 내 학번으로 자료를 만든다 (`make_data.py`).
-3. 틀 `template/s1.py`~`s3.py`를 `final/`로 복사하고 분석 코드를 채운다.
-4. 세 과제를 마치면 제출 파일을 만든다 (`submit_final.py`).
+3. 틀 `template/s1.py`, `s2.py`를 `final/`로 복사하고 분석 코드를 채운다.
+4. 두 과제를 마치면 제출 파일을 만든다 (`submit_final.py`).
 5. `submissions/기말고사_학번.md`의 `>> 답:` 아래에 답을 쓴다.
 6. zip을 만들어(`--zip-only`) `기말고사_학번.zip` **하나**를 LMS에 올린다.
 
@@ -40,22 +40,22 @@ git stash pop
 `make_data.py`를 실행하면 마지막에 다음과 같은 줄이 나온다.
 
 ```text
-격자 900칸, 운영 센터 ..곳, 신청 패널 32400행, 후보지 20곳, 시범사업 패널 ...행
+격자 900칸, 신청 패널 32400행, 시범사업 패널 ...행
 ```
 
-`final/data/학번/` 안에 파일 6개(`grid.parquet`, `centers.csv`, `requests_panel.parquet`, `candidates.csv`, `pilot_panel.parquet`, `pilot_sites.csv`)가 있으면 성공이다. 같은 학번으로 다시 돌려도 같은 자료가 나온다.
+`final/data/학번/` 안에 파일 4개(`grid.parquet`, `requests_panel.parquet`, `pilot_panel.parquet`, `pilot_sites.csv`)가 있으면 성공이다. 12월 1일 변경 전에 만든 폴더에는 `centers.csv`, `candidates.csv`가 더 있을 수 있는데, 쓰지 않으므로 그대로 두어도 된다. 같은 학번으로 다시 돌려도 같은 자료가 나온다.
 
 ## 5. 과제 하나를 푸는 순서
 
 1. 틀을 복사한다 (위 표).
-2. `final/s1.py`를 열고 `# TODO` 아래에 분석 코드를 쓴다. 과제 1에서 만든 값(예: 25~36개월 신청 합계)을 과제 2에서 쓰려면 같은 계산을 다시 한다.
+2. `final/s1.py`를 열고 `# TODO` 아래에 분석 코드를 쓴다. 두 과제는 서로 다른 자료를 쓰므로 따로 풀면 된다.
 3. 돌려서 맨 아래 `@@KEY` 줄에 값이 나오는지 본다. `None`이 남아 있으면 아직 계산하지 않은 키다.
 4. 한 번에 한 단계씩 고치고 돌린다. 중간 결과를 `print`로 남기면 제출 파일에 그대로 붙어 채점자가 과정을 볼 수 있다.
-5. 그림을 그렸다면 `FIG / "s2_map.png"`처럼 저장한다(선택). 한글 글꼴은 `AppleGothic`(맥)과 `Malgun Gothic`(윈도우)를 모두 후보에 넣는다.
+5. 그림을 그렸다면 `FIG / "s1_map.png"`처럼 저장한다(선택). 한글 글꼴은 `AppleGothic`(맥)과 `Malgun Gothic`(윈도우)를 모두 후보에 넣는다.
 
 ## 6. 제출 파일 만들기
 
-**① 제출 파일을 만든다.** 세 과제를 마친 뒤 실행한다. 과제를 다시 돌리므로 1~2분 걸릴 수 있다.
+**① 제출 파일을 만든다.** 두 과제를 마친 뒤 실행한다. 과제를 다시 돌리므로 1~2분 걸릴 수 있다.
 
 ```text
 .venv\Scripts\python final\submit_final.py --id 학번 --name 이름
@@ -77,7 +77,7 @@ macOS는 `.venv/bin/python final/submit_final.py --id 학번 --name 이름`이�
 
 ## 7. 올리기 전 점검
 
-- [ ] 과제 1~3의 출력에 `@@KEY` 줄이 있다 (못 한 키는 `None`과 답에 이유)
+- [ ] 과제 1·2의 출력에 `@@KEY` 줄이 있다 (못 한 키는 `None`과 답에 이유)
 - [ ] ①을 **마지막으로 실행한 뒤에** 답을 썼다
 - [ ] ③으로 zip을 만들었다
 - [ ] 올리는 파일은 `기말고사_학번.zip` **하나**다
