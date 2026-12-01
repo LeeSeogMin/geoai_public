@@ -43,7 +43,7 @@ git stash pop
 격자 900칸, 신청 패널 32400행, 시범사업 패널 ...행
 ```
 
-`final/data/학번/` 안에 파일 4개(`grid.parquet`, `requests_panel.parquet`, `pilot_panel.parquet`, `pilot_sites.csv`)가 있으면 성공이다. 12월 1일 변경 전에 만든 폴더에는 `centers.csv`, `candidates.csv`가 더 있을 수 있는데, 쓰지 않으므로 그대로 두어도 된다. 같은 학번으로 다시 돌려도 같은 자료가 나온다.
+`final/data/학번/` 안에 파일 4개(`grid.parquet`, `requests_panel.parquet`, `pilot_panel.parquet`, `pilot_sites.csv`)가 있으면 성공이다. 같은 학번으로 다시 돌려도 같은 자료가 나온다.
 
 ## 5. 과제 하나를 푸는 순서
 
