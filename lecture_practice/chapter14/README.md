@@ -113,7 +113,7 @@ seed 42, Windows `.venv` 기준입니다.
 - `results/14-1-mde-curve.csv` · `.png` — 시장 수와 MDE, 파급의 기각률 효과
 - `results/14-2-ladder.csv` — 추정 계단
 - `results/14-2-null-random-selection.csv` — 후보 전수 반복(선택 편향 분해)
-- `results/14-2-scm-placebo.png` — 실제 대 합성 궤적, placebo 분포
+- `results/14-2-scm-placebo.png` — 실제 대 합성 궤적 (placebo 결과는 로그의 ⑤에 수치로 있다)
 - `results/14-2-estimate.json` — `14-3`으로 넘기는 추정 결과
 - `results/14-3-critical-ratio.csv` · `14-3-npv.csv` · `14-3-breakeven-sensitivity.csv` · `14-3-capacity.csv` · `14-3-reconciliation.csv` · `14-3-decision.csv`
 - `results/14-3-decision-economics.png` — 임계비별 발주량, 전이율별 순현재가치

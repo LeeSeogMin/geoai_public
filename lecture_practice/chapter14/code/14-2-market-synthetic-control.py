@@ -512,9 +512,9 @@ def main():
     log()
 
     # ---- 그림 15.3 ------------------------------------------------------
-    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.4))
+    # 가짜 처치 비교의 분포는 그림에 넣지 않고 로그의 ⑤ placebo 순열추론 수치로 보고한다
+    fig, ax = plt.subplots(figsize=(7.0, 4.4))
     t = np.arange(Y0.shape[1])
-    ax = axes[0]
     ax.plot(t, wA["Yt"][wA["treat"]], lw=1.6, color="#1a1a1a", label="실제(처치 시장)")
     ax.plot(t, scm4["synth"], lw=1.4, ls="--", color="#1f6f8b", label="합성 대조군(인접 제외)")
     ax.plot(t, wA["tab"]["③ SCM (전체 기증 풀)"]["_scm"]["synth"], lw=1.0, ls=":",
@@ -522,17 +522,7 @@ def main():
     ax.axvline(n_pre, color="gray", lw=1.0)
     ax.set_xlabel("주")
     ax.set_ylabel("로그 매출")
-    ax.set_title("(a) 실제 대 합성 궤적")
-    ax.legend(fontsize=8)
-    ax.grid(alpha=0.3)
-
-    ax = axes[1]
-    ax.hist(ratios, bins=14, color="#b9c8d0", edgecolor="white")
-    ax.axvline(scm4["ratio"], color="crimson", lw=1.8,
-               label=f"처치 시장 {scm4['ratio']:.2f} (p={pval:.3f})")
-    ax.set_xlabel("사후/사전 RMSPE 비율")
-    ax.set_ylabel("가짜 처치 단위 수")
-    ax.set_title("(b) placebo 분포")
+    ax.set_title("실제 대 합성 궤적")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
     fig.tight_layout()

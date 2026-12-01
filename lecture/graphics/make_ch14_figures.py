@@ -1,4 +1,4 @@
-"""ch14.md 설명 그림 여덟 장을 만든다. 모두 1~6절 가상 사례용이며 실습 출력이 아니다.
+"""ch14.md 설명 그림 아홉 장을 만든다. 모두 1~6절 가상 사례용이며 실습 출력이 아니다.
 
 가상 사례: 새벌시의 베이커리 가맹 본부 '한올베이커리'(실재하지 않음).
 그림 속 숫자는 모두 이 스크립트가 아래 가정값으로 계산한 값이다. 본문에 적은 가상 사례
@@ -9,9 +9,10 @@
 그림 14.3  4절  설계별 최소 탐지 가능 효과와 기대 효과(가상 숫자)
 그림 14.4  4절  짝지은 상권이 이웃이 되고, 오염된 대조가 차이를 키운다(설명용 난수)
 그림 14.5  5절  합성통제: 인접 상권에 준 가중치(설명용 난수)
-그림 14.6  5절  두 경로 검산: 추정치가 말하는 자기잠식 비율(가상 숫자)
-그림 14.7  6절  전이율에 따른 순현재가치와 손익분기(가상 숫자)
-그림 14.8  6절  같은 예측구간, 다른 발주량(가상 숫자)
+그림 14.6  5절  가짜 처치 비교는 약효 시험과 같은 구조(가상 숫자, 오른쪽은 14.5 자료)
+그림 14.7  5절  두 경로 검산: 추정치가 말하는 자기잠식 비율(가상 숫자)
+그림 14.8  6절  전이율에 따른 순현재가치와 손익분기(가상 숫자)
+그림 14.9  6절  같은 예측구간, 다른 발주량(가상 숫자)
 
 실행: python lecture/graphics/make_ch14_figures.py
 """
@@ -290,12 +291,42 @@ ax.set_title(f"(나) 전체 풀 가중치 상위 6곳 — 인접 합 {nb_w:.2f}"
 ax.spines[["top", "right"]].set_visible(False)
 save(fig, "fig_14_5_scm_neighbors.png")
 
-# ── 그림 14.6 두 경로 검산 ──
+# ── 그림 14.6 약효 시험과 가짜 처치 비교 ──
+# 왼쪽은 설명용 가상 숫자, 오른쪽은 그림 14.5 의 가상 상권으로 계산한 가짜 처치 비율이다.
+rng_pl = np.random.default_rng(3)                # 위 rng 의 상태를 바꾸지 않으려고 따로 둔다
+plac = np.clip(rng_pl.normal(2.0, 1.2, J), 0.2, None)
+DRUG = 9.0
+fig, axes = plt.subplots(1, 2, figsize=(10, 3.2))
+panels = [
+    (axes[0], DRUG, np.sort(plac)[::-1], ["진짜\n약"] + [f"{i}" for i in range(1, J + 1)],
+     "증상 개선 정도", f"가짜 약(위약)을 먹은 사람 {J}명", "가짜 약으로도 생기는 변화",
+     "(가) 약효 시험: 진짜 약이 위약보다 뚜렷이 큰가"),
+    (axes[1], ratio_tr, np.sort(ratio_pl)[::-1],
+     ["동림"] + [f"{k + 1}" for k in np.argsort(-ratio_pl)],
+     "출점 후 어긋남 ÷ 출점 전 어긋남", f"출점한 척 계산한 기증 상권 {J}곳(번호)",
+     "출점 없이 우연으로 생기는 어긋남",
+     f"(나) 가짜 처치 비교: 동림이 {J + 1}곳 중 1등인가 (1/{J + 1} = {1 / (J + 1):.1%})"),
+]
+for ax, real, fake, ticks, ylab, xlab, band, title in panels:
+    ax.axhspan(0, fake.max(), color=GRAY, alpha=0.12, zorder=0)
+    ax.bar(range(1, J + 1), fake, color="#9a9a9a")
+    ax.bar(0, real, color=RED)
+    ax.set_xticks(range(J + 1), ticks, fontsize=8.5)
+    ax.text(J + 0.4, fake.max() + 0.025 * real, band, ha="right", fontsize=9, color="#555555")
+    ax.set_ylabel(ylab)
+    ax.set_xlabel(xlab)
+    ax.set_title(title, fontsize=10.5)
+    ax.spines[["top", "right"]].set_visible(False)
+print(f"[14.6] 약효 시험(가상) 위약 최대 {plac.max():.1f}, 진짜 약 {DRUG}; "
+      f"가짜 처치 비교 동림 {ratio_tr:.1f}, 가짜 최대 {ratio_pl.max():.1f}")
+save(fig, "fig_14_6_placebo.png")
+
+# ── 그림 14.7 두 경로 검산 ──
 ATT_EST = round(g_full, 1)                     # 14.5의 전체 풀 추정을 그대로 쓴다
 N_STORE = 15
 Ns = np.arange(5, 31)
 imp = 1 - Ns * ATT_EST / 100
-print(f"[14.6] 추정 {ATT_EST}% , N={N_STORE} -> 함의 자기잠식 비율 {1 - N_STORE * ATT_EST / 100:.0%}; "
+print(f"[14.7] 추정 {ATT_EST}% , N={N_STORE} -> 함의 자기잠식 비율 {1 - N_STORE * ATT_EST / 100:.0%}; "
       f"추정이 성립하는 N 상한 {100 / ATT_EST:.1f}")
 fig, ax = plt.subplots(figsize=(10, 2.5))
 ax.axhspan(0, 100, color=GREEN, alpha=0.10)
@@ -312,9 +343,9 @@ ax.set_xlim(5, 30)
 ax.set_ylim(-190, 115)
 ax.legend(frameon=False, fontsize=10, loc="upper center")
 ax.spines[["top", "right"]].set_visible(False)
-save(fig, "fig_14_6_reconcile.png")
+save(fig, "fig_14_7_reconcile.png")
 
-# ── 그림 14.7 NPV와 손익분기 전이율 ──
+# ── 그림 14.8 NPV와 손익분기 전이율 ──
 SALES, MARGIN, INVEST, MONTHS, HURDLE = 4000, 0.14, 20000, 60, 0.10   # 만원, 가상
 
 
@@ -340,15 +371,15 @@ for lab, kw, c, ls in cases:
     ax.plot(tr * 100, npv(tr, **kw), color=c, ls=ls, lw=2, label=f"{lab}: 손익분기 {be:.0%}")
     if be > 0:
         ax.plot(be * 100, 0, "o", color=c, ms=7)
-    print(f"[14.7] {lab}: NPV(0%) {npv(0, **kw):,.0f}만원, 손익분기 {be:.1%}")
+    print(f"[14.8] {lab}: NPV(0%) {npv(0, **kw):,.0f}만원, 손익분기 {be:.1%}")
 ax.axhline(0, color="#333333", lw=0.8)
 ax.set_xlabel("전이율(%) — 신규점 매출 가운데 자사 인근점에서 옮겨 온 비율")
 ax.set_ylabel("순현재가치(만원)")
 ax.legend(frameon=False, fontsize=9.5, loc="upper right")
 ax.spines[["top", "right"]].set_visible(False)
-save(fig, "fig_14_7_npv_breakeven.png")
+save(fig, "fig_14_8_npv_breakeven.png")
 
-# ── 그림 14.8 임계비와 발주량 ──
+# ── 그림 14.9 임계비와 발주량 ──
 MU, LO, HI = 200, 150, 250
 sigma = (HI - LO) / (2 * norm.ppf(0.95))
 items = [("당일 빵", 1000, 1800, ORANGE), ("냉동 생지", 3000, 300, BLUE)]
@@ -361,7 +392,7 @@ ax.text(MU, norm.pdf(MU, MU, sigma) * 0.35, "90% 예측구간\n150~250개", ha="
 for k, (lab, cu, co, c) in enumerate(items):
     cr = cu / (cu + co)
     q = norm.ppf(cr, MU, sigma)
-    print(f"[14.8] {lab}: Cu {cu} Co {co} 임계비 {cr:.3f} 발주 {q:.0f}개")
+    print(f"[14.9] {lab}: Cu {cu} Co {co} 임계비 {cr:.3f} 발주 {q:.0f}개")
     ax.axvline(q, color=c, lw=2.2)
     ax.text(q + (2 if k else -2), norm.pdf(MU, MU, sigma) * (1.02 - 0.2 * k),
             f"{lab}\n임계비 {cr:.2f} → {q:.0f}개", ha="left" if k else "right", fontsize=10, color=c)
@@ -371,4 +402,4 @@ ax.set_yticks([])
 ax.set_xlabel("내일 수요(개)")
 ax.set_ylim(-0.0018, norm.pdf(MU, MU, sigma) * 1.35)
 ax.spines[["top", "right", "left"]].set_visible(False)
-save(fig, "fig_14_8_critical_ratio.png")
+save(fig, "fig_14_9_critical_ratio.png")
