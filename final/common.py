@@ -37,7 +37,7 @@ def data_dir(student_id: str) -> Path:
 
 
 def fig_dir(student_id: str) -> Path:
-    """그림을 저장할 폴더. submit_final.py 가 이 폴더의 png 를 제출 묶음에 넣는다."""
+    """그림을 저장할 폴더. 필요한 그림은 학생이 보고서에 넣는다."""
     d = FIG_ROOT / student_id
     d.mkdir(parents=True, exist_ok=True)
     return d
